@@ -1,0 +1,57 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-family-history
+      author: prathamesh
+      changes:
+        - createTable:
+            tableName: family_history
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: uuid
+                  type: UUID
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: married
+                  type: BOOLEAN
+
+              - column:
+                  name: spouse_name
+                  type: VARCHAR(255)
+
+              - column:
+                  name: spouse_occupation
+                  type: VARCHAR(255)
+
+              - column:
+                  name: has_children
+                  type: BOOLEAN
+
+              - column:
+                  name: sons
+                  type: INTEGER
+
+              - column:
+                  name: daughters
+                  type: INTEGER
+
+              - column:
+                  name: previous_divorce
+                  type: BOOLEAN
+
+              - column:
+                  name: patient_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_familyhistory_patient
+                    references: patient(id)

@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/User.yaml
+  - include:
+      file: db/changelog/Provider.yaml
+  - include:
+      file: db/changelog/Patient.yaml
+  - include:
+      file: db/changelog/Allergy.yaml
+  - include:
+      file: db/changelog/Medication.yaml
+  - include:
+      file: db/changelog/FamilyHistory.yaml
+  - include:
+      file: db/changelog/SocialHistory.yaml
+  - include:
+      file: db/changelog/SurgicalHistory.yaml
+  - include:
+      file: db/changelog/Vitals.yaml
+  - include:
+      file: db/changelog/Appointment.yaml

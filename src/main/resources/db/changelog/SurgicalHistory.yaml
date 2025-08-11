@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-surgical-history
+      author: prathamesh
+      changes:
+        - createTable:
+            tableName: surgical_history
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: uuid
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: surgery_name
+                  type: VARCHAR(255)
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  name: local_date
+                  type: DATE
+              - column:
+                  name: patient_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_surgicalhistory_patient
+                    references: patient(id)

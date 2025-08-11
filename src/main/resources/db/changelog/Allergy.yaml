@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-table-allergy
+      author: prathamesh
+      changes:
+        - createTable:
+            tableName: allergy
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: uuid
+                  type: uuid
+              - column:
+                  name: allergy_name
+                  type: varchar(255)
+              - column:
+                  name: allergy_code
+                  type: varchar(255)
+              - column:
+                  name: description
+                  type: text
+              - column:
+                  name: date
+                  type: date
+              - column:
+                  name: patient_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_allergy_patient
+                    references: patient(id)

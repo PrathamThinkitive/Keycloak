@@ -1,0 +1,49 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-vitals
+      author: prathamesh
+      changes:
+        - createTable:
+            tableName: vitals
+            columns:
+              - column:
+                  name: id
+                  type: INT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: uuid
+                  type: UUID
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: height
+                  type: VARCHAR(255)
+
+              - column:
+                  name: height_unit_of_measure
+                  type: VARCHAR(100)
+
+              - column:
+                  name: weight
+                  type: VARCHAR(255)
+
+              - column:
+                  name: weight_unit_of_measure
+                  type: VARCHAR(100)
+
+              - column:
+                  name: date
+                  type: DATE
+
+              - column:
+                  name: patient_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_vitals_patient
+                    references: patient(id)

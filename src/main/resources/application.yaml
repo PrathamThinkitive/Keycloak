@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: Keycloak
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: prathamesh.gavade@thinkitive.com
+    password: vfuduplnolrpbsdx
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/master
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: Pass@123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+liquibase:
+  change-log: classpath:db/changelog/db.changelog-master.yaml
+
+server:
+  port: 8081
+
+keycloak:
+  auth-server-url: http://localhost:8080
+  realm: master
+  resource: service-client
+  credentials:
+    secret: PvbQymvHnQ0s5kBWDrrFXARVAMj0nKRJ
+
+keycloak-admin:
+  username: admin
+  password: admin

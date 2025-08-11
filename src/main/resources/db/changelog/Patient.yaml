@@ -1,0 +1,44 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-table-patient
+      author: Prathamesh
+      changes:
+        - createTable:
+            tableName: patient
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: uuid
+                  type: UUID
+              - column:
+                  name: user_id
+                  type: INT
+              - column:
+                  name: ssn
+                  type: VARCHAR(100)
+              - column:
+                  name: account_no
+                  type: VARCHAR(100)
+              - column:
+                  name: address
+                  type: VARCHAR(255)
+              - column:
+                  name: state
+                  type: VARCHAR(100)
+              - column:
+                  name: city
+                  type: VARCHAR(100)
+              - column:
+                  name: postal_code
+                  type: VARCHAR(20)
+        - addForeignKeyConstraint:
+            baseTableName: patient
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_patient_user
